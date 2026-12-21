@@ -1,7 +1,9 @@
+using System.Diagnostics;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -11,7 +13,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TMP_Text TimerText;
     [SerializeField] private TMP_Text Score2Text;
     [SerializeField] private TMP_Text GameOverText;
-    [SerializeField] private TMP_Text GameOverBlack;
+    [SerializeField] private Image GameOverBlack;
+    [SerializeField] private GameObject RetryButton;
+    [SerializeField] private Image PauseBlack;
+    [SerializeField] private TMP_Text PauseText;
+    [SerializeField] private GameObject ResumeButton;
+    [SerializeField] private AnimalSpawner Spawner;
     public bool paused = false;
     public bool isRunning = true;
 
@@ -24,8 +31,18 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (paused || isRunning == false)
+        {
+            return;
+        }
+
         ScoreText.text = "Score: " + Score;
+        Score2Text.text = "Score: " + Score;
         TimerText.text = "Timer: " + Timer;
+
+        if (Input.GetKeyDown(KeyCode.Escape)) {
+            Pause();
+        }
     }
 
     public void ModifyScore(int amount)
@@ -35,16 +52,44 @@ public class GameManager : MonoBehaviour
 
     public void StartGame()
     {
+        isRunning = true;
+        paused = false;
         ReduceTimer();
+
         ShowUI1(true);
         ShowUI2(false);
+        ShowUI3(false);
+
+        Spawner.SpawnAnimalLoop();
     }
     public void EndGame()
     {
+        Spawner.DestroyAnimals();
         SwitchCamera();
         isRunning = false;
+
         ShowUI1(false);
         ShowUI2(true);
+        ShowUI3(false);
+    }
+
+    public void RetryGame()
+    {
+        Score = 0;
+        Timer = 60;
+
+        SwitchCamera();
+        StartGame();
+    }
+
+    public void Pause()
+    {
+        paused = true;
+        isRunning = false;
+
+        ShowUI1(true);
+        ShowUI2(false);
+        ShowUI3(true);
     }
 
     private async Task ReduceTimer()
@@ -91,5 +136,13 @@ public class GameManager : MonoBehaviour
         Score2Text.enabled = state;
         GameOverText.enabled = state;
         GameOverBlack.enabled = state;
+        RetryButton.SetActive(state);
+    }
+
+    private void ShowUI3(bool state)
+    {
+        PauseBlack.enabled = state;
+        PauseText.enabled = state;
+        ResumeButton.SetActive(state);
     }
 }

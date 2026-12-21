@@ -16,6 +16,10 @@ public class Animal : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (GManager.paused || GManager.isRunning == false)
+        {
+            return;
+        }
         transform.Translate(direction * Speed * Time.deltaTime, Space.World);
     }
 
@@ -27,7 +31,10 @@ public class Animal : MonoBehaviour
 
     public void Escaped()
     {
-        GManager.ModifyScore(escaped_value);
+        if (GManager.paused == false && GManager.isRunning == true)
+        {
+            GManager.ModifyScore(escaped_value);
+        }
         Destroy(gameObject);
     }
 
