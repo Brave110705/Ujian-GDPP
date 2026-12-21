@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Image PauseBlack;
     [SerializeField] private TMP_Text PauseText;
     [SerializeField] private GameObject ResumeButton;
+    [SerializeField] private GameObject MenuButton;
     [SerializeField] private AnimalSpawner Spawner;
     public bool paused = false;
     public bool isRunning = true;
@@ -137,6 +138,7 @@ public class GameManager : MonoBehaviour
         GameOverText.enabled = state;
         GameOverBlack.enabled = state;
         RetryButton.SetActive(state);
+        MenuButton.SetActive(state);
     }
 
     private void ShowUI3(bool state)
@@ -144,5 +146,6 @@ public class GameManager : MonoBehaviour
         PauseBlack.enabled = state;
         PauseText.enabled = state;
         ResumeButton.SetActive(state);
+        MenuButton.SetActive(state);
     }
 }
