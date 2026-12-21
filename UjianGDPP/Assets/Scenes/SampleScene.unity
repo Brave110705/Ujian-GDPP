@@ -3095,14 +3095,14 @@ RectTransform:
   m_Children:
   - {fileID: 619773783}
   - {fileID: 331866446}
-  - {fileID: 1576078654}
   - {fileID: 1349179005}
   - {fileID: 18087457}
+  - {fileID: 1557932117}
+  - {fileID: 1560267860}
+  - {fileID: 1576078654}
   - {fileID: 193977030}
   - {fileID: 528556727}
   - {fileID: 113295879}
-  - {fileID: 1557932117}
-  - {fileID: 1560267860}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
