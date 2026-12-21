@@ -10,9 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 4176180076580051050}
   - component: {fileID: 3534453161290276054}
+  - component: {fileID: 37140559738871402}
   m_Layer: 0
   m_Name: Food
-  m_TagString: Untagged
+  m_TagString: Fud
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -45,7 +46,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fc5307db0fb1d849b0cc6560e9160e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Food
-  speed: 5
+  Speed: 10
+--- !u!65 &37140559738871402
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7124996246356086980}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5, y: 0.3, z: 0.5}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1001 &2091726974573276693
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,0 +1,52 @@
+using UnityEngine;
+
+public class Animal : MonoBehaviour
+{
+    [SerializeField] private GameManager GManager;
+    [SerializeField] private int Speed = 10;
+    [SerializeField] private int captured_value = 1;
+    [SerializeField] private int escaped_value = -3;
+    private Vector3 direction = new Vector3(0, 0, -1).normalized;
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        transform.Translate(direction * Speed * Time.deltaTime, Space.World);
+    }
+
+    public void Captured()
+    {
+        GManager.ModifyScore(captured_value);
+        Destroy(gameObject);
+    }
+
+    public void Escaped()
+    {
+        GManager.ModifyScore(escaped_value);
+        Destroy(gameObject);
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Fud"))
+        {
+            Captured();
+            Destroy(other.gameObject);
+            // Debug.Log("yayayaya");
+        }        
+    }
+
+    // void OnCollisionEnter(Collision collision)
+    // {
+    //     if (collision.gameObject.CompareTag("Fud"))
+    //     {
+    //         Captured();
+    //         Debug.Log("yayayaya");
+    //     }           
+    // }
+}
