@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Animal : MonoBehaviour
 {
-    [SerializeField] private GameManager GManager;
+    [SerializeField] public GameManager GManager;
     [SerializeField] private int Speed = 10;
     [SerializeField] private int captured_value = 1;
     [SerializeField] private int escaped_value = -3;
@@ -38,6 +38,10 @@ public class Animal : MonoBehaviour
             Captured();
             Destroy(other.gameObject);
             // Debug.Log("yayayaya");
+        }
+        else if (other.gameObject.CompareTag("ded"))
+        {
+            Escaped();
         }        
     }
 
